@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python src/positions.py)",
+      "Bash(.venv/bin/python3 -)"
+    ]
+  }
+}

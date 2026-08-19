@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "explorer",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["src/serve.py"],
+      "port": 5051,
+      "autoPort": true
+    }
+  ]
+}

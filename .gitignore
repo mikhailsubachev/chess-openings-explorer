@@ -1,0 +1,11 @@
+.env
+.venv/
+data/chess.db
+data/live_eval.db
+data/raw/
+data/pgn/
+data/exports/
+reports/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,189 @@
+:root {
+  --bg: #16130f;
+  --panel: #211d18;
+  --line: #3a332a;
+  --text: #e8e2d8;
+  --muted: #9d9384;
+  --accent: #b58863;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header {
+  padding: 14px 20px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
+}
+h1 { font-size: 17px; margin: 0; font-weight: 600; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+     color: var(--muted); margin: 18px 0 8px; }
+.sub { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
+#node-summary { color: var(--muted); font-variant-numeric: tabular-nums; }
+#node-summary b { color: var(--text); }
+
+main {
+  display: grid; grid-template-columns: 210px minmax(360px, 640px) 1fr;
+  gap: 20px; padding: 20px; align-items: start;
+}
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+
+aside label { display: block; margin-bottom: 10px; color: var(--muted); font-size: 12px; }
+aside select {
+  width: 100%; margin-top: 3px; padding: 5px 6px; background: var(--panel);
+  color: var(--text); border: 1px solid var(--line); border-radius: 4px; font-size: 13px;
+}
+button {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 4px; padding: 6px 11px; cursor: pointer; font-size: 13px;
+}
+button:hover { border-color: var(--accent); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+
+#board { width: 100%; aspect-ratio: 1; }
+#controls { display: flex; gap: 8px; margin-top: 10px; }
+#movepath {
+  margin-top: 10px; color: var(--muted); font-family: ui-monospace, monospace;
+  font-size: 12px; word-break: break-word; min-height: 1.5em;
+}
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 9px; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; font-size: 11px;
+     text-transform: uppercase; letter-spacing: .05em; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #2a251e; }
+.san { font-weight: 600; font-family: ui-monospace, monospace; }
+.mine { color: var(--text); }
+.theirs { color: var(--muted); }
+.tag { font-size: 10px; color: var(--muted); margin-left: 6px; }
+
+/* The current position's evaluation, big enough to read at a glance above either move list.
+   Colour says who stands better; the number itself (pawns, White's POV) says by how much. */
+.score-banner {
+  font-size: 34px; font-weight: 700; text-align: center; line-height: 1;
+  padding: 10px 0 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace;
+  letter-spacing: -.01em;
+}
+.score-banner.white { color: #eae4d8; }
+.score-banner.black { color: #e0645a; }
+.score-banner.even { color: var(--muted); }
+.score-banner.pending { color: var(--muted); opacity: .5; animation: pulse 1.4s ease-in-out infinite; }
+.score-banner.over { font-size: 20px; color: #7fb069; }
+
+#position-info .info {
+  background: var(--panel); border-left: 3px solid var(--accent);
+  padding: 9px 11px; margin-bottom: 14px; font-size: 13px; border-radius: 0 4px 4px 0;
+}
+#position-info .info b { color: var(--text); }
+#position-info .info.over { border-left-color: #7fb069; }
+#position-info .info button {
+  margin-left: 10px; padding: 2px 9px; font-size: 12px;
+}
+
+#opening-info { font-size: 13px; }
+#opening-info .eco { color: var(--muted); font-family: ui-monospace, monospace; }
+#findings .finding {
+  background: var(--panel); border-left: 3px solid var(--accent);
+  padding: 7px 9px; margin-top: 8px; font-size: 12px; border-radius: 0 4px 4px 0;
+}
+#findings .status { color: var(--muted); }
+
+#games { max-height: 480px; overflow-y: auto; }
+.game {
+  display: flex; gap: 10px; align-items: baseline; padding: 6px 0;
+  border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.game a { color: var(--accent); text-decoration: none; }
+.game a:hover { text-decoration: underline; }
+.game .meta { color: var(--muted); font-size: 12px; }
+.badge {
+  font-size: 10px; padding: 1px 6px; border-radius: 8px;
+  background: #5c2018; color: #ffb4a2;
+}
+.res-win { color: #86c06c; } .res-loss { color: #e0796a; } .res-draw { color: var(--muted); }
+.empty { color: var(--muted); padding: 14px 0; }
+
+#kbd-hint { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.open-game {
+  padding: 1px 8px; font-size: 11px; background: transparent;
+}
+
+/* Game replay */
+#game-header { font-size: 13px; margin-bottom: 6px; }
+#game-header .meta { color: var(--muted); font-size: 12px; }
+#game-header a { color: var(--accent); }
+#game-moves { max-height: 620px; overflow-y: auto; font-family: ui-monospace, monospace; }
+.moverow { display: flex; align-items: baseline; gap: 6px; padding: 1px 0; }
+.moverow .num { color: var(--muted); width: 34px; text-align: right; font-size: 12px; }
+.mv {
+  cursor: pointer; padding: 2px 7px; border-radius: 3px; min-width: 108px;
+  display: inline-flex; justify-content: space-between; gap: 10px; align-items: baseline;
+}
+.mv:hover { background: #2a251e; }
+.mv.current { background: var(--accent); color: #17130e; }
+.mv.current .ev { color: #3a2c1c; }
+.mv .ev { color: var(--muted); font-size: 11px; }
+.mv.book { color: #8fb0c8; }
+.mv.err-inaccuracy .played { color: #d9c26a; }
+.mv.err-mistake .played { color: #e09a4e; }
+.mv.err-blunder .played { color: #e0645a; font-weight: 600; }
+.mv { min-width: 150px; }
+
+/* The engine's preferred move, shown next to what was actually played. */
+.mv .best {
+  color: #7fb069; font-size: 11px; margin-left: 6px;
+}
+.mv .best::before { content: '→ '; opacity: .6; }
+.mv.current .best { color: #1d4d16; }
+
+#analyse-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; }
+#analyse-status { color: var(--muted); font-size: 12px; }
+#analyse:disabled { opacity: .5; cursor: default; }
+
+#alternatives { margin-bottom: 6px; font-family: ui-monospace, monospace; font-size: 13px; min-height: 1.4em; }
+.alt-title { color: var(--muted); font-size: 11px; text-transform: uppercase;
+             letter-spacing: .05em; font-family: inherit; margin-bottom: 4px; }
+.alt-title.analysing { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+.alt {
+  display: inline-flex; align-items: baseline; gap: 6px; margin-right: 10px;
+  padding: 3px 9px; border-radius: 3px; background: var(--panel);
+  border-left: 3px solid var(--line);
+}
+.alt .ev { color: var(--muted); font-size: 11px; }
+.alt-1 { border-left-color: #7fb069; }   /* matches the green board arrow */
+.alt-2 { border-left-color: #6a9ec0; }   /* blue */
+.alt-3 { border-left-color: #d9c26a; }   /* yellow */
+
+#best-here { margin-top: 6px; font-size: 13px; color: var(--muted); }
+#best-here b { color: #7fb069; font-family: ui-monospace, monospace; }
+#best-here .ev { font-family: ui-monospace, monospace; font-size: 12px; }
+.best-inline { color: #7fb069; font-size: 12px; margin-left: 8px; }
+
+/* A variation branches off the mainline game at some ply -- moves you played instead of
+   what actually happened. Reuses the .mv styling from the mainline move list so it reads
+   as the same kind of thing, just set apart by the amber left border. */
+#variation {
+  margin-top: 14px; padding: 10px 12px; border-left: 3px solid #d9c26a;
+  background: var(--panel); border-radius: 0 4px 4px 0;
+}
+.variation-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;
+}
+#variation-moves { font-family: ui-monospace, monospace; }
+.variation-move { display: inline-flex; }
+
+/* Promotion picker: an overlay of Q/R/B/N squares positioned directly over the board by
+   showPromotionPicker() in app.js, one square per candidate piece. */
+#promo { position: fixed; z-index: 50; }
+.promo-piece {
+  position: fixed; display: flex; align-items: center; justify-content: center;
+  font-size: 2em; line-height: 1; padding: 0; border-radius: 0;
+  background: #2a251eee; border: 1px solid var(--accent); color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.promo-piece:hover { background: var(--accent); color: #17130e; }

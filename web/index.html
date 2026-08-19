@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening explorer — my games</title>
+<link rel="stylesheet" href="vendor/chessground.base.css">
+<link rel="stylesheet" href="vendor/chessground.brown.css">
+<link rel="stylesheet" href="vendor/chessground.cburnett.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Opening explorer <span class="sub">my games, with the mistake data on top</span></h1>
+  <div id="node-summary"></div>
+</header>
+
+<main>
+  <aside id="filters">
+    <h2>Filters</h2>
+    <label>Speed <select id="f-speed"><option value="">any</option></select></label>
+    <label>Time control <select id="f-tc"><option value="">any</option></select></label>
+    <label>Colour
+      <select id="f-color"><option value="">any</option>
+        <option value="white">white</option><option value="black">black</option></select></label>
+    <label>Result
+      <select id="f-result"><option value="">any</option>
+        <option value="win">win</option><option value="loss">loss</option>
+        <option value="draw">draw</option></select></label>
+    <label>Opening <select id="f-opening"><option value="">any</option></select></label>
+    <label>Problem position
+      <select id="f-repeat"><option value="">any</option></select></label>
+    <button id="reset">Reset filters</button>
+    <hr>
+    <div id="opening-info"></div>
+    <div id="findings"></div>
+  </aside>
+
+  <section id="board-pane">
+    <div id="board" class="cg-wrap"></div>
+    <div id="promo" hidden></div>
+    <div id="controls">
+      <button id="back" title="←">&larr;</button>
+      <button id="fwd" title="→">&rarr;</button>
+      <button id="start" title="Home">start</button>
+      <button id="end" title="End">end</button>
+      <button id="flip" title="Flip the board (f)">⇅ flip board</button>
+      <button id="exit-game" hidden>back to tree</button>
+    </div>
+    <div id="movepath"></div>
+    <div id="alternatives"></div>
+    <div id="best-here"></div>
+    <div id="kbd-hint">← → step · Home / End jump · green arrow = engine's best move here ·
+      drag any legal move, including off-book</div>
+  </section>
+
+  <section id="data-pane">
+    <div id="score-banner" class="score-banner pending">…</div>
+
+    <div id="tree-view">
+      <div id="position-info" hidden></div>
+      <table id="moves">
+        <thead><tr>
+          <th>move</th><th>N</th><th>score%</th><th>ACPL</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <h2>Games through this position</h2>
+      <div id="games"></div>
+    </div>
+
+    <div id="game-view" hidden>
+      <div id="game-header"></div>
+      <div id="analyse-bar">
+        <button id="analyse">Analyse opening (12 moves)</button>
+        <span id="analyse-status"></span>
+      </div>
+      <h2>Moves</h2>
+      <div id="game-moves"></div>
+      <div id="variation" hidden>
+        <div class="variation-title">Variation <button id="back-to-game">back to game</button></div>
+        <div id="variation-moves"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

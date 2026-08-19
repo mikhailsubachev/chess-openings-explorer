@@ -1,0 +1,57 @@
+# Lichess Mistake Analyzer — configuration
+# All Python entry points read this file. See PLAN.md for the full design.
+
+[account]
+username = "Mikhail911"
+
+[window]
+# Rolling analysis window, in days, ending "now" at each fetch.py run.
+days = 365
+
+[engine]
+# Used from Phase 3 onward.
+workers = 10
+threads_per_worker = 1
+hash_mb = 192
+pass1_movetime_ms = 120
+# Just under inaccuracy_wp (5), so borderline cases aren't lost to pass-1 noise.
+# Was 8, chosen against PLAN.md's mis-scaled inaccuracy threshold of 10.
+pass2_min_wp_loss = 4
+pass2_depth = 20
+
+[thresholds]
+# Win% lost. Used from Phase 4 onward.
+#
+# Lichess's thresholds are 0.1 / 0.2 / 0.3 on its *winning chances* scale, which runs
+# [-1, 1]. Win% here runs [0, 100], so the same thresholds are 5 / 10 / 15 -- half the
+# numbers, because the scales differ by a factor of 50, not 100. PLAN.md quotes 10/20/30,
+# which double-counts that conversion and labels every error one severity too mild.
+# Verified against Lichess's own per-ply judgments on 175 games: 10/20/30 agrees on 15%
+# of judged plies, 5/10/15 agrees on 68%. See result_phase4.md.
+inaccuracy_wp = 5
+mistake_wp = 10
+blunder_wp = 15
+
+# Centipawn-lost scale, kept alongside the win% one. Near equality the win% curve is
+# shallow -- an 88cp swing at +0.13 is only ~8% win and so is classified as nothing at
+# all -- which systematically hides opening errors, exactly where Phase 5 needs to tell
+# "my prep is bad" from "I play the resulting middlegames badly". See result_phase3.md.
+inaccuracy_cp = 50
+mistake_cp = 100
+blunder_cp = 200
+
+[disasters]
+# Used from Phase 6 onward.
+favourite_top_n = 10
+wp_floor_by_ply30 = 15
+max_moves_for_quick_loss = 25
+wp_drop_near_book_exit = 35
+
+[weak_positions]
+# Used by aggregate.py's agg_low_winrate_positions: a position/move I've played at least
+# this many times whose games score below this floor, whether or not any move there was
+# ever classified as an inaccuracy/mistake/blunder. Catches positions no single-move
+# threshold sees -- e.g. a 0%-scoring line built from several small, individually
+# unremarkable errors -- which agg_repeated_positions (keyed on a classified error) misses.
+min_occurrences = 2
+score_floor_pct = 45
