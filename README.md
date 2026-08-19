@@ -56,5 +56,3 @@ Run the pipeline phases in order, then start the explorer:
 
 The explorer ([web/](web/)) is a Flask app with a [chessground](https://github.com/lichess-org/chessground)
 board for browsing your opening tree, weak positions, and repeated mistakes.
-
-See [PLAN.md](PLAN.md) for the full design rationale and schema.
